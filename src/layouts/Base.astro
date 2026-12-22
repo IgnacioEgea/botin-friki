@@ -41,7 +41,7 @@ if (articulo) {
     image: new URL('/og.png', raiz).href,
     author: { '@type': 'Organization', name: 'Botín Friki', url: new URL('/es/', raiz).href },
     publisher: { '@type': 'Organization', name: 'Botín Friki', logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', raiz).href } },
-    mainEntityOfPage: canonica.href,
+    mainEntityOfPage: new URL(Astro.url.pathname, raiz).href,
   });
 }
 const canonica = new URL(Astro.url.pathname, Astro.site);
