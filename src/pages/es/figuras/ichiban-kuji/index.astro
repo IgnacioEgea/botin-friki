@@ -1,0 +1,50 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Ficha from '../../../../components/Ficha.astro';
+import datos from '../../../../data/lanzamientos.json';
+
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+const mesActual = new Date().toISOString().slice(0, 7);
+const kuji = datos.lanzamientos
+  .filter((l) => l.linea.startsWith('Ichiban Kuji') && l.fecha.slice(0, 7) >= mesActual)
+  .sort((a, b) => a.fecha.localeCompare(b.fecha));
+const meses = [...new Set(kuji.map((l) => l.fecha.slice(0, 7)))];
+const nombreMes = (m: string) => `${MESES[Number(m.slice(5, 7)) - 1]} de ${m.slice(0, 4)}`;
+---
+<Base
+  titulo="Qué es Ichiban Kuji y qué figuras salen"
+  descripcion="Ichiban Kuji explicado fácil: la lotería de premios de Bandai Spirits, cómo funciona, cómo conseguir sus figuras desde España y próximos lanzamientos."
+  seccion="figuras"
+>
+  <article class="contenedor pagina">
+    <nav aria-label="Migas de pan" class="meta" style="margin-bottom: 16px;">
+      <a href="/es/">Inicio</a> › <a href="/es/figuras/">Figuras anime</a> › Ichiban Kuji
+    </nav>
+    <h1 class="titulo">Qué es Ichiban Kuji</h1>
+    <p>Ichiban Kuji es una lotería de premios de Bandai Spirits, la empresa a la que pertenece Banpresto. Cada boleto da siempre un premio, y los premios más altos suelen ser figuras exclusivas que no se venden en tiendas normales.</p>
+
+    <h2>Cómo funciona</h2>
+    <ul>
+      <li>En Japón se juega en tiendas de conveniencia, librerías y tiendas especializadas, comprando boletos uno a uno.</li>
+      <li>Cada lotería tiene premios con letra (A, B, C…). La A suele ser la figura grande y la más difícil de conseguir.</li>
+      <li>Quien se lleva el último boleto de una tienda gana un premio extra, el «Last One».</li>
+      <li>Muchas figuras de premio llevan el sello MASTERLISE, una línea de figuras de calidad alta dentro de Ichiban Kuji.</li>
+    </ul>
+
+    <h2>Cómo conseguirlas desde España</h2>
+    <p>Como en España no se juega a Ichiban Kuji, lo normal es comprar el premio concreto que quieres ya sacado, en tiendas de importación o en Amazon cuando hay vendedores que lo traen. Suele costar más que un boleto, pero eliges exactamente la figura.</p>
+
+    <h2>Próximas figuras de Ichiban Kuji</h2>
+    {kuji.length === 0 && <p>Ahora mismo no hay ninguna anunciada en el calendario. Se revisa cada día.</p>}
+    {meses.map((m) => (
+      <>
+        <h3 class="titulo" style="font-size: 1.25rem; margin: 32px 0 12px;">{nombreMes(m)}</h3>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          {kuji.filter((l) => l.fecha.startsWith(m)).map((l) => <Ficha {...l} />)}
+        </div>
+      </>
+    ))}
+
+    <p style="margin-top: 40px;"><a class="boton boton-acento" href="/es/#calendario">Ver todo el calendario</a></p>
+  </article>
+</Base>
