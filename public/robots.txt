@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://botin-friki.pages.dev/sitemap.xml
