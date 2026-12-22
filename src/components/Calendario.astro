@@ -56,6 +56,10 @@ const salido = (l: Lanzamiento) => l.fecha.length === 10 && l.fecha < hoy;
     <div class="mes-cabecera">
       <h2 id={`titulo-${id}`} class="titulo">{titulo}</h2>
     </div>
+    {diasConLanzamientos.length === 0 ? (
+      <p class="mes-resumen"><strong>{figuras(delMes.length)}</strong> anunciadas, todavía sin día confirmado.</p>
+    ) : (
+      <>
     <div class="rejilla dias-semana" aria-hidden="true">
       <div>L</div><div>M</div><div>X</div><div>J</div><div>V</div><div>S</div><div>D</div>
     </div>
@@ -74,11 +78,15 @@ const salido = (l: Lanzamiento) => l.fecha.length === 10 && l.fecha < hoy;
         )
       )}
     </ul>
+      </>
+    )}
+    {diasConLanzamientos.length > 0 && (
     <p class="leyenda">
       {sinDia.length > 0
         ? `Este mes salen ${figuras(delMes.length)}. Banpresto suele anunciar solo el mes: cuando se confirme el día, aparecerá resaltado en el calendario.`
         : 'Los días resaltados tienen lanzamientos y dicen cuántas figuras salen. Pulsa uno para ir a sus figuras.'}
     </p>
+    )}
   </div>
 
   <div class="lista-dias">
