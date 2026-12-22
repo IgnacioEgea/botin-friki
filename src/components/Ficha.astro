@@ -14,7 +14,7 @@ interface Props {
 const { nombre, linea, marca = 'Banpresto', serie, tamano, nota, fuente, url, salido = false } = Astro.props;
 const lineaCorta = linea.split(' · ')[0];
 ---
-<article class="ficha panel sombra-s">
+<article class="ficha panel sombra-s" data-serie={serie}>
   <div class="ficha-imagen" aria-hidden="true"><strong>{lineaCorta}</strong><span>Foto pronto</span></div>
   <div class="ficha-texto">
     {salido && <span class="sello">Ya ha salido</span>}

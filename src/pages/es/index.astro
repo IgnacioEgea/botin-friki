@@ -14,6 +14,8 @@ const proximos = (futuros.length > 0 ? futuros : lanzamientos.slice(-3)).slice(0
 const meses = [...new Set(futuros.map((l) => l.fecha.slice(0, 7)))].sort();
 if (meses.length === 0) meses.push(mesActual);
 
+const series = [...new Set(futuros.map((l) => l.serie))].sort((a, b) => a.localeCompare(b, 'es'));
+
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const fechaCorta = (f: string) =>
   f.length === 7
@@ -59,6 +61,12 @@ const actualizado = datos.actualizado
       </aside>
     </section>
 
+    <div class="filtros" id="filtros" role="group" aria-label="Filtrar el calendario por serie" hidden>
+      <span class="filtros-titulo">Filtrar por serie:</span>
+      <button type="button" class="filtro" data-filtro="" aria-pressed="true">Todas</button>
+      {series.map((s) => <button type="button" class="filtro" data-filtro={s} aria-pressed="false">{s}</button>)}
+      <p class="filtros-estado" id="filtros-estado" aria-live="polite"></p>
+    </div>
     <div id="calendario">
       {meses.map((m) => (
         <Calendario anio={Number(m.slice(0, 4))} mes={Number(m.slice(5, 7))} lanzamientos={lanzamientos} />
@@ -93,4 +101,5 @@ const actualizado = datos.actualizado
       <a class="boton boton-tinta" href="/es/apoyar/">Apoyar el proyecto</a>
     </section>
   </div>
+  <script src="/js/filtros.js" is:inline slot="head" defer></script>
 </Base>

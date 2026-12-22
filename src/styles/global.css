@@ -32,6 +32,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -142,6 +143,14 @@ a:hover { color: var(--enlace-hover); }
 .ficha-fuente { display: inline-block; margin-top: 6px; padding: 6px 0; font-size: 0.875rem; font-weight: 600; }
 .lista-limpia { list-style: none; margin: 0; padding: 0; }
 .ficha-afiliado { font-size: 0.75rem; margin-top: 4px; color: var(--texto2); }
+
+/* Filtros del calendario */
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 64px; }
+.filtros-titulo { font-weight: 700; margin-right: 4px; }
+.filtro { min-height: 44px; padding: 0 14px; border: 2px solid var(--borde); background: var(--superficie); color: var(--tinta); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
+.filtro[aria-pressed='true'] { background: var(--tinta); color: var(--fondo); }
+.filtros-estado { width: 100%; margin: 4px 0 0; font-size: 0.875rem; color: var(--texto2); }
+.filtros + #calendario .calendario:first-child { margin-top: 24px; }
 
 /* Bloques */
 .bloque { margin-top: 88px; }
