@@ -9,9 +9,41 @@ interface Props {
   titulo: string;
   descripcion: string;
   seccion?: 'figuras' | 'pokemon' | 'videojuegos' | 'regalos';
+  migas?: { nombre: string; ruta: string }[]; // sin incluir Inicio
+  articulo?: { publicado: string; modificado?: string };
 }
 
-const { titulo, descripcion, seccion } = Astro.props;
+const { titulo, descripcion, seccion, migas, articulo } = Astro.props;
+const raiz = Astro.site!;
+
+// Datos estructurados (schema.org) para que Google entienda la página.
+const esquemas: object[] = [];
+if (Astro.url.pathname === '/es/') {
+  esquemas.push({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Botín Friki', url: new URL('/es/', raiz).href, inLanguage: 'es' });
+}
+if (migas && migas.length > 0) {
+  const lista = [{ nombre: 'Inicio', ruta: '/es/' }, ...migas];
+  esquemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: lista.map((m, i) => ({ '@type': 'ListItem', position: i + 1, name: m.nombre, item: new URL(m.ruta, raiz).href })),
+  });
+}
+if (articulo) {
+  esquemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: titulo,
+    description: descripcion,
+    inLanguage: 'es',
+    datePublished: articulo.publicado,
+    dateModified: articulo.modificado ?? articulo.publicado,
+    image: new URL('/og.png', raiz).href,
+    author: { '@type': 'Organization', name: 'Botín Friki', url: new URL('/es/', raiz).href },
+    publisher: { '@type': 'Organization', name: 'Botín Friki', logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', raiz).href } },
+    mainEntityOfPage: canonica.href,
+  });
+}
 const canonica = new URL(Astro.url.pathname, Astro.site);
 const tituloCompleto = titulo === 'Botín Friki' ? titulo : `${titulo} · Botín Friki`;
 
@@ -45,6 +77,7 @@ const menu = [
     <link rel="sitemap" href="/sitemap.xml" />
     <meta name="color-scheme" content="light dark" />
     <script src="/js/tema.js" is:inline></script>
+    {esquemas.map((e) => <script type="application/ld+json" is:inline set:html={JSON.stringify(e)} />)}
     <slot name="head" />
   </head>
   <body>
