@@ -48,6 +48,8 @@ const diasConLanzamientos = [...porDia.keys()].sort((a, b) => a - b);
 const nombreDia = (n: number) => DIAS_SEMANA[(new Date(Date.UTC(anio, mes - 1, n)).getUTCDay() + 6) % 7];
 const figuras = (c: number) => `${c} ${c === 1 ? 'figura' : 'figuras'}`;
 const titulo = `${MESES[mes - 1]} ${anio}`;
+const hoy = new Date().toISOString().slice(0, 10);
+const salido = (l: Lanzamiento) => l.fecha.length === 10 && l.fecha < hoy;
 ---
 <section id={id} class="calendario" aria-labelledby={`titulo-${id}`}>
   <div class="mes panel">
@@ -64,7 +66,7 @@ const titulo = `${MESES[mes - 1]} ${anio}`;
         ) : c.cuantos > 0 ? (
           <li>
             <a class="dia dia-con" href={`#${id}-dia-${c.numero}`} aria-label={`${c.numero} de ${MESES[mes - 1]}: ${figuras(c.cuantos)}`}>
-              {c.numero}<span>{figuras(c.cuantos)}</span>
+              {c.numero}<span aria-hidden="true">{c.cuantos}<span class="solo-ancho"> {c.cuantos === 1 ? 'figura' : 'figuras'}</span></span>
             </a>
           </li>
         ) : (
@@ -84,7 +86,7 @@ const titulo = `${MESES[mes - 1]} ${anio}`;
     {diasConLanzamientos.map((dia) => (
       <>
         <h3 id={`${id}-dia-${dia}`} class="titulo">{nombreDia(dia)} {dia} de {MESES[mes - 1]}</h3>
-        {(porDia.get(dia) ?? []).map((l) => <Ficha {...l} />)}
+        {(porDia.get(dia) ?? []).map((l) => <Ficha {...l} salido={salido(l)} />)}
       </>
     ))}
     {sinDia.length > 0 && (

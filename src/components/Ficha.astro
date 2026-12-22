@@ -8,13 +8,16 @@ interface Props {
   nota: string;
   fuente?: string;
   url: string | null;
+  salido?: boolean;
 }
 
-const { nombre, linea, marca = 'Banpresto', serie, tamano, nota, fuente, url } = Astro.props;
+const { nombre, linea, marca = 'Banpresto', serie, tamano, nota, fuente, url, salido = false } = Astro.props;
+const lineaCorta = linea.split(' · ')[0];
 ---
 <article class="ficha panel sombra-s">
-  <div class="ficha-imagen">Imagen pendiente</div>
+  <div class="ficha-imagen" aria-hidden="true"><strong>{lineaCorta}</strong><span>Foto pronto</span></div>
   <div class="ficha-texto">
+    {salido && <span class="sello">Ya ha salido</span>}
     <h4 class="ficha-nombre">{nombre}</h4>
     <div class="meta">{serie} · {linea} · {marca}</div>
     <div class="ficha-nota">{tamano}. {nota}</div>
