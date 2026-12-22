@@ -14,7 +14,9 @@ const proximos = (futuros.length > 0 ? futuros : lanzamientos.slice(-3)).slice(0
 const meses = [...new Set(futuros.map((l) => l.fecha.slice(0, 7)))].sort();
 if (meses.length === 0) meses.push(mesActual);
 
-const series = [...new Set(futuros.map((l) => l.serie))].sort((a, b) => a.localeCompare(b, 'es'));
+// Una serie con colaboraciones ("One Piece × NBA") se agrupa bajo su serie principal.
+const principal = (s: string) => s.split(' × ')[0].split(':')[0].trim();
+const series = [...new Set(futuros.map((l) => principal(l.serie)))].sort((a, b) => a.localeCompare(b, 'es'));
 
 const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const fechaCorta = (f: string) =>

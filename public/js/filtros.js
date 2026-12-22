@@ -11,7 +11,8 @@ document.addEventListener('DOMContentLoaded', function () {
   function aplicar(serie) {
     var visibles = 0;
     fichas.forEach(function (f) {
-      var ver = !serie || f.getAttribute('data-serie') === serie;
+      var s = f.getAttribute('data-serie');
+      var ver = !serie || s === serie || s.indexOf(serie + ' ×') === 0 || s.indexOf(serie + ':') === 0;
       f.hidden = !ver;
       if (ver) visibles++;
     });
